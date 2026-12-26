@@ -20,6 +20,8 @@ export interface CelestialBody {
   description: string;
   image: string;
   imageCredit: string;
+  /** File description or mission page with provenance and reuse terms. */
+  imageSource?: string;
   color: string; // accent dot
   stats: Stat[];
   facts: string[];
@@ -57,6 +59,8 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
     imageCredit: "NASA / SDO",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
     color: "oklch(0.85 0.18 80)",
     stats: [
       { label: "Type", value: "G2V Yellow Dwarf" },
@@ -81,6 +85,7 @@ export const bodies: CelestialBody[] = [
       "The smallest planet and closest to the Sun, Mercury swings through extreme temperatures with almost no atmosphere to buffer them. A year here is shorter than two of its own days.",
     image: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg",
     imageCredit: "NASA / MESSENGER",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
     color: "oklch(0.7 0.05 60)",
     stats: [
       { label: "Moons", value: "0" },
@@ -105,6 +110,7 @@ export const bodies: CelestialBody[] = [
       "Wrapped in clouds of sulfuric acid and crushed under 92 atmospheres of CO₂, Venus is the hottest world in the solar system — hotter than Mercury despite being farther from the Sun.",
     image: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg",
     imageCredit: "NASA / Mariner 10",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg",
     color: "oklch(0.85 0.1 80)",
     stats: [
       { label: "Moons", value: "0" },
@@ -129,6 +135,7 @@ export const bodies: CelestialBody[] = [
       "The only world known to host life. A thin biosphere of liquid water, plate tectonics, a magnetic field, and a stabilizing Moon make Earth uniquely habitable.",
     image: "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg",
     imageCredit: "NASA / Apollo 17",
+    imageSource: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
     color: "oklch(0.6 0.15 230)",
     stats: [
       { label: "Moons", value: "1" },
@@ -152,7 +159,9 @@ export const bodies: CelestialBody[] = [
     description:
       "A cold desert world with the largest volcano and canyon in the solar system. Mars once had rivers and lakes — and may still hold traces of life beneath its surface.",
     image: "https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg",
-    imageCredit: "ESA / Rosetta",
+    imageCredit:
+      "ESA & MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA (CC BY-SA 3.0 IGO)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg",
     color: "oklch(0.55 0.18 35)",
     stats: [
       { label: "Moons", value: "2 (Phobos, Deimos)" },
@@ -178,6 +187,8 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
     imageCredit: "NASA / Hubble",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
     color: "oklch(0.65 0.12 60)",
     stats: [
       { label: "Moons", value: "95 known" },
@@ -202,6 +213,7 @@ export const bodies: CelestialBody[] = [
       "Famed for its dazzling ring system of ice and rock. Saturn is so low in density it would float in water — if you could find a bathtub big enough.",
     image: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg",
     imageCredit: "NASA / Cassini",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg",
     color: "oklch(0.78 0.1 85)",
     stats: [
       { label: "Moons", value: "146 known" },
@@ -226,6 +238,7 @@ export const bodies: CelestialBody[] = [
       "Uranus rolls along its orbit on its side, with an axial tilt of 98°. Its pale cyan color comes from methane absorbing red light in its frigid atmosphere.",
     image: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg",
     imageCredit: "NASA / Voyager 2",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Uranus2.jpg",
     color: "oklch(0.78 0.1 200)",
     stats: [
       { label: "Moons", value: "27 known" },
@@ -250,6 +263,7 @@ export const bodies: CelestialBody[] = [
       "The farthest planet from the Sun, Neptune hosts the fastest winds in the solar system — over 2,100 km/h — and was discovered by mathematics before being seen.",
     image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg",
     imageCredit: "NASA / Voyager 2",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg",
     color: "oklch(0.5 0.18 250)",
     stats: [
       { label: "Moons", value: "14 known" },
@@ -275,7 +289,8 @@ export const bodies: CelestialBody[] = [
     description:
       "Born from a collision 4.5 billion years ago, the Moon stabilizes Earth's axis and drives our tides. Its cratered face has barely changed in billions of years.",
     image: "https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg",
-    imageCredit: "Gregory H. Revera",
+    imageCredit: "Gregory H. Revera (CC BY-SA 3.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
     color: "oklch(0.85 0.005 270)",
     stats: [
       { label: "Orbits", value: "Earth" },
@@ -299,6 +314,7 @@ export const bodies: CelestialBody[] = [
       "Beneath Europa's cracked ice shell lies a salty global ocean — possibly twice the volume of all Earth's oceans. It may be the best place to find alien life.",
     image: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Europa-moon-with-margins.jpg",
     imageCredit: "NASA / Galileo",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg",
     color: "oklch(0.85 0.05 80)",
     stats: [
       { label: "Orbits", value: "Jupiter" },
@@ -322,6 +338,7 @@ export const bodies: CelestialBody[] = [
       "Saturn's largest moon is the only other world with stable liquid on its surface — but it's methane and ethane, not water. Titan has a dense atmosphere, rain, rivers and lakes.",
     image: "https://upload.wikimedia.org/wikipedia/commons/4/45/Titan_in_true_color.jpg",
     imageCredit: "NASA / Cassini",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg",
     color: "oklch(0.75 0.12 75)",
     stats: [
       { label: "Orbits", value: "Saturn" },
@@ -346,7 +363,8 @@ export const bodies: CelestialBody[] = [
     description:
       "Marking Orion's shoulder, Betelgeuse is so vast it would engulf Jupiter if placed at the Sun's position. It will go supernova — sometime in the next 100,000 years.",
     image: "https://upload.wikimedia.org/wikipedia/commons/5/57/Betelgeuse_captured_by_ALMA.jpg",
-    imageCredit: "ESO / P. Kervella",
+    imageCredit: "ALMA (ESO/NAOJ/NRAO) / E. O’Gorman / P. Kervella (CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Betelgeuse_captured_by_ALMA.jpg",
     color: "oklch(0.65 0.2 30)",
     stats: [
       { label: "Type", value: "Red Supergiant" },
@@ -370,6 +388,7 @@ export const bodies: CelestialBody[] = [
       "A small red dwarf 4.24 light-years away, Proxima hosts at least three known planets — including one in the habitable zone.",
     image: "https://upload.wikimedia.org/wikipedia/commons/a/ac/Proxima_Centauri_2MASS_Atlas.jpg",
     imageCredit: "2MASS / NASA",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Proxima_Centauri_2MASS_Atlas.jpg",
     color: "oklch(0.55 0.2 30)",
     stats: [
       { label: "Type", value: "Red Dwarf (M5.5Ve)" },
@@ -393,6 +412,7 @@ export const bodies: CelestialBody[] = [
       "A binary system 8.6 light-years away. Sirius A is twice the Sun's mass; its white dwarf companion Sirius B is the size of Earth but as heavy as the Sun.",
     image: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Sirius_A_and_B_Hubble_photo.jpg",
     imageCredit: "NASA / Hubble",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Sirius_A_and_B_Hubble_photo.jpg",
     color: "oklch(0.95 0.05 240)",
     stats: [
       { label: "Type", value: "A1V + White Dwarf" },
@@ -417,7 +437,8 @@ export const bodies: CelestialBody[] = [
     description:
       "A barred spiral galaxy containing 100–400 billion stars. The Sun orbits its center once every 225 million years.",
     image: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Milky_Way_Arch.jpg",
-    imageCredit: "ESO / B. Tafreshi",
+    imageCredit: "Bruno Gilli / ESO (CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Milky_Way_Arch.jpg",
     color: "oklch(0.7 0.12 280)",
     stats: [
       { label: "Type", value: "Barred Spiral" },
@@ -441,7 +462,8 @@ export const bodies: CelestialBody[] = [
       "The nearest major spiral galaxy, 2.5 million light-years away. It's heading toward us at 110 km/s and will eventually merge with the Milky Way.",
     image:
       "https://upload.wikimedia.org/wikipedia/commons/9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg",
-    imageCredit: "Adam Evans",
+    imageCredit: "Adam Evans (CC BY 2.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_%28with_h-alpha%29.jpg",
     color: "oklch(0.7 0.12 290)",
     stats: [
       { label: "Type", value: "Barred Spiral" },
@@ -464,7 +486,9 @@ export const bodies: CelestialBody[] = [
     description:
       "M51 is an iconic face-on spiral interacting with smaller galaxy NGC 5195 — a textbook example of gravitational tides shaping galactic arms.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Messier51.jpg",
-    imageCredit: "NASA / Hubble",
+    imageCredit:
+      "NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA) (CC BY 3.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Messier51.jpg",
     color: "oklch(0.65 0.15 280)",
     stats: [
       { label: "Type", value: "Grand Design Spiral" },
@@ -487,7 +511,8 @@ export const bodies: CelestialBody[] = [
     description:
       "The supermassive black hole at the center of the Milky Way, 26,000 light-years from Earth. Imaged for the first time in 2022 by the Event Horizon Telescope.",
     image: "https://upload.wikimedia.org/wikipedia/commons/9/96/EHT_Saggitarius_A_black_hole.tif",
-    imageCredit: "EHT Collaboration",
+    imageCredit: "EHT Collaboration (CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif",
     color: "oklch(0.7 0.2 60)",
     stats: [
       { label: "Type", value: "Supermassive Black Hole" },
@@ -510,7 +535,8 @@ export const bodies: CelestialBody[] = [
       "A monstrous 6.5 billion solar-mass black hole in galaxy M87. Its first image, released in 2019, showed the shadow predicted by Einstein a century earlier.",
     image:
       "https://upload.wikimedia.org/wikipedia/commons/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg",
-    imageCredit: "EHT Collaboration",
+    imageCredit: "Event Horizon Telescope (cropped, CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg",
     color: "oklch(0.7 0.2 50)",
     stats: [
       { label: "Type", value: "Supermassive Black Hole" },
@@ -532,7 +558,8 @@ export const bodies: CelestialBody[] = [
     description:
       "A hypothetical region of spacetime that cannot be entered from outside — only matter and light can escape. Allowed by general relativity but never observed.",
     image: "https://upload.wikimedia.org/wikipedia/commons/c/cf/Black_hole_-_Messier_87.jpg",
-    imageCredit: "Conceptual / EHT",
+    imageCredit: "Event Horizon Telescope (M87 black hole shown for comparison, CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
     color: "oklch(0.95 0.05 270)",
     stats: [
       { label: "Status", value: "Hypothetical" },
@@ -557,6 +584,8 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/f/f3/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
     imageCredit: "NASA / ESA / Hubble",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
     color: "oklch(0.65 0.2 25)",
     stats: [
       { label: "Type", value: "Diffuse / Emission Nebula" },
@@ -580,6 +609,8 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg",
     imageCredit: "NASA / ESA / Hubble",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg",
     color: "oklch(0.6 0.18 50)",
     stats: [
       { label: "Located in", value: "Eagle Nebula (M16)" },
@@ -601,6 +632,7 @@ export const bodies: CelestialBody[] = [
       "The expanding remnant of a star that exploded in 1054 AD — bright enough to be recorded by Chinese astronomers. At its heart spins a pulsar 30 times a second.",
     image: "https://upload.wikimedia.org/wikipedia/commons/0/00/Crab_Nebula.jpg",
     imageCredit: "NASA / ESA / Hubble",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
     color: "oklch(0.65 0.2 320)",
     stats: [
       { label: "Type", value: "Supernova Remnant" },
@@ -625,6 +657,7 @@ export const bodies: CelestialBody[] = [
       "The most famous periodic comet, Halley returns every 75–76 years. It last visited in 1986 and won't return until 2061. Its debris causes two annual meteor showers.",
     image: "https://upload.wikimedia.org/wikipedia/commons/2/2a/Lspn_comet_halley.jpg",
     imageCredit: "NASA / W. Liller",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Lspn_comet_halley.jpg",
     color: "oklch(0.8 0.15 200)",
     stats: [
       { label: "Type", value: "Periodic Comet" },
@@ -646,7 +679,8 @@ export const bodies: CelestialBody[] = [
     description:
       "A 20-meter asteroid that exploded over Russia in February 2013, releasing 30× the energy of the Hiroshima bomb and injuring 1,500 people from shattered glass.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/2013_Chelyabinsk_meteor_trace.jpg",
-    imageCredit: "Aleksandr Ivanov",
+    imageCredit: "Alex Alishevskikh (CC BY-SA 2.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:2013_Chelyabinsk_meteor_trace.jpg",
     color: "oklch(0.7 0.2 60)",
     stats: [
       { label: "Date", value: "Feb 15, 2013" },
@@ -670,7 +704,9 @@ export const bodies: CelestialBody[] = [
       "Discovered in 2017, this cigar-shaped object came from outside our solar system. Its odd shape and unexplained acceleration sparked wild theories — including alien probe.",
     image:
       "https://commons.wikimedia.org/wiki/Special:FilePath/Combined_deep_image_of_%60Oumuamua_from_the_VLT_and_other_telescopes_%28annotated%29_%28eso1737b%29.jpg",
-    imageCredit: "ESO / M. Kornmesser",
+    imageCredit: "ESO / K. Meech et al. (CC BY 4.0)",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:Combined_deep_image_of_%60Oumuamua_from_the_VLT_and_other_telescopes_%28annotated%29_%28eso1737b%29.jpg",
     color: "oklch(0.6 0.1 30)",
     stats: [
       { label: "Type", value: "Interstellar Object" },
@@ -695,6 +731,7 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Pluto_in_True_Color_-_High-Res.jpg/1024px-Pluto_in_True_Color_-_High-Res.jpg",
     imageCredit: "NASA / Johns Hopkins APL / SwRI",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg",
     color: "oklch(0.7 0.06 50)",
     stats: [
       { label: "Moons", value: "5 (Charon largest)" },
@@ -728,6 +765,8 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/PIA19562-Ceres-DwarfPlanet-Dawn-RC3-image19-20150506.jpg/1024px-PIA19562-Ceres-DwarfPlanet-Dawn-RC3-image19-20150506.jpg",
     imageCredit: "NASA / Dawn",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:PIA19562-Ceres-DwarfPlanet-Dawn-RC3-image19-20150506.jpg",
     color: "oklch(0.7 0.04 80)",
     stats: [
       { label: "Classification", value: "Dwarf Planet" },
@@ -760,6 +799,7 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Io_highest_resolution_true_color.jpg/1024px-Io_highest_resolution_true_color.jpg",
     imageCredit: "NASA / Galileo",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg",
     color: "oklch(0.85 0.16 90)",
     stats: [
       { label: "Orbits", value: "Jupiter" },
@@ -789,7 +829,8 @@ export const bodies: CelestialBody[] = [
       "Jupiter's giant moon Ganymede is bigger than Mercury and the only moon known to have its own magnetic field. Beneath its icy crust lies a saltwater ocean believed to hold more water than all of Earth's oceans combined.",
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Moon_Ganymede_by_NOAA.jpg/1024px-Moon_Ganymede_by_NOAA.jpg",
-    imageCredit: "NASA / Galileo",
+    imageCredit: "NOAA",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Moon_Ganymede_by_NOAA.jpg",
     color: "oklch(0.75 0.03 70)",
     stats: [
       { label: "Orbits", value: "Jupiter" },
@@ -818,6 +859,7 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/PIA17202_-_Approaching_Enceladus.jpg/1024px-PIA17202_-_Approaching_Enceladus.jpg",
     imageCredit: "NASA / Cassini",
+    imageSource: "https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg",
     color: "oklch(0.95 0.01 220)",
     stats: [
       { label: "Orbits", value: "Saturn" },
@@ -848,6 +890,7 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Polaris_alpha_ursae_minoris.jpg/1024px-Polaris_alpha_ursae_minoris.jpg",
     imageCredit: "NASA / Hubble",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Polaris_alpha_ursae_minoris.jpg",
     color: "oklch(0.9 0.05 90)",
     stats: [
       { label: "Type", value: "Yellow Supergiant + 2 companions" },
@@ -875,6 +918,7 @@ export const bodies: CelestialBody[] = [
       "A red hypergiant so vast that if placed in our solar system, its surface would extend beyond the orbit of Jupiter. It's shedding mass at a furious rate and will end in a supernova or hypernova.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/VY_Canis_Majoris.jpg",
     imageCredit: "NASA / ESA / Hubble",
+    imageSource: "https://commons.wikimedia.org/wiki/File:VY_Canis_Majoris.jpg",
     color: "oklch(0.55 0.18 25)",
     stats: [
       { label: "Type", value: "Red Hypergiant" },
@@ -900,7 +944,9 @@ export const bodies: CelestialBody[] = [
       "The third-largest galaxy in the Local Group after Andromeda and the Milky Way. M33 is a face-on spiral with intense star-forming regions and may be a satellite of Andromeda.",
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg/1024px-VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg",
-    imageCredit: "ESO",
+    imageCredit: "ESO (CC BY 4.0)",
+    imageSource:
+      "https://commons.wikimedia.org/wiki/File:VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg",
     color: "oklch(0.65 0.15 270)",
     stats: [
       { label: "Type", value: "Spiral (Sc)" },
@@ -923,7 +969,8 @@ export const bodies: CelestialBody[] = [
     description:
       "Located in Eridanus, NGC 1300 is one of the most photographed barred spiral galaxies — its perfectly defined bar and grand spiral arms are a benchmark for galactic morphology studies.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/NGC1300.jpg",
-    imageCredit: "NASA / ESA / Hubble",
+    imageCredit: "Jschulman555 (CC BY-SA 3.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:NGC1300.jpg",
     color: "oklch(0.7 0.12 260)",
     stats: [
       { label: "Type", value: "Barred Spiral (SBbc)" },
@@ -945,7 +992,9 @@ export const bodies: CelestialBody[] = [
     description:
       "An ultramassive black hole at the heart of a hyperluminous quasar — its mass is 66 billion Suns. The brilliant quasar it powers shines from 18.2 billion light-years away.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/TON_618_SDSS9_version_2.jpg",
-    imageCredit: "Survey image / public domain",
+    imageCredit:
+      "Sloan Digital Sky Survey, Apache Point Observatory, Astrophysical Research Consortium (CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:TON_618_SDSS9_version_2.jpg",
     color: "oklch(0.6 0.18 40)",
     stats: [
       { label: "Type", value: "Ultramassive Black Hole" },
@@ -967,7 +1016,8 @@ export const bodies: CelestialBody[] = [
     description:
       "Discovered as an intense X-ray source in 1964, Cygnus X-1 is a stellar-mass black hole greedily devouring its blue supergiant companion. Its 1974 confirmation settled a famous bet between Stephen Hawking and Kip Thorne.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cygnus_X-1.jpg",
-    imageCredit: "Optical / DSS",
+    imageCredit: "ESA / Hubble",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Cygnus_X-1.jpg",
     color: "oklch(0.55 0.2 240)",
     stats: [
       { label: "Type", value: "Stellar-mass Black Hole" },
@@ -991,7 +1041,8 @@ export const bodies: CelestialBody[] = [
     description:
       "A vast star-forming complex in the southern sky containing some of the most luminous stars known, including the unstable Eta Carinae. JWST's first 'Cosmic Cliffs' image revealed pillars of newborn stars in stunning detail.",
     image: "https://cdn.esawebb.org/archives/images/screen/weic2205b.jpg",
-    imageCredit: "NASA / ESA / CSA / STScI / JWST",
+    imageCredit: "NASA, ESA, CSA and STScI",
+    imageSource: "https://esawebb.org/images/weic2205b/",
     color: "oklch(0.7 0.18 25)",
     stats: [
       { label: "Type", value: "Emission Nebula" },
@@ -1015,6 +1066,7 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/NGC7293_%282004%29.jpg/1024px-NGC7293_%282004%29.jpg",
     imageCredit: "NASA / ESA / Hubble",
+    imageSource: "https://commons.wikimedia.org/wiki/File:NGC7293_%282004%29.jpg",
     color: "oklch(0.65 0.18 200)",
     stats: [
       { label: "Type", value: "Planetary Nebula" },
@@ -1040,6 +1092,7 @@ export const bodies: CelestialBody[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Bennu_mosaic_OSIRIS-REx.jpg/1024px-Bennu_mosaic_OSIRIS-REx.jpg",
     imageCredit: "NASA / OSIRIS-REx",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Bennu_mosaic_OSIRIS-REx.jpg",
     color: "oklch(0.4 0.04 40)",
     stats: [
       { label: "Type", value: "B-type Carbonaceous Asteroid" },
@@ -1065,7 +1118,8 @@ export const bodies: CelestialBody[] = [
     description:
       "Discovered in 2019 by amateur astronomer Gennadiy Borisov, this was the first confirmed interstellar comet — clearly displaying a tail and coma like a familiar comet, but from another star system.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Borisov_Hubble_first_image.png",
-    imageCredit: "NASA / ESA / Hubble",
+    imageCredit: "Daniel Bamberger / Hubble Space Telescope (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Borisov_Hubble_first_image.png",
     color: "oklch(0.75 0.1 200)",
     stats: [
       { label: "Type", value: "Interstellar Comet" },

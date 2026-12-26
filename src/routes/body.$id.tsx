@@ -103,7 +103,22 @@ function BodyPage() {
           </h1>
           <p className="mt-4 text-lg text-accent">{body.tagline}</p>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">{body.description}</p>
-          <p className="mt-6 text-xs text-muted-foreground/70">Image: {body.imageCredit}</p>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Image: {body.imageCredit}
+            {body.imageSource && (
+              <>
+                {" "}
+                <a
+                  href={body.imageSource}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap text-accent underline underline-offset-2"
+                >
+                  Image source <ExternalLink aria-hidden="true" className="inline h-3 w-3" />
+                </a>
+              </>
+            )}
+          </p>
         </div>
       </section>
 
